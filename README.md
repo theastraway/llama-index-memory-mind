@@ -36,7 +36,9 @@ memory = MindMemory()  # reads MIND_API_KEY
 
 agent = FunctionAgent(tools=[], llm=OpenAI(model="gpt-4o-mini"))
 
-await agent.run("Hi, I'm Sam. I build in Rust and I prefer short answers.", memory=memory)
+await agent.run(
+    "Hi, I'm Sam. I build in Rust and I prefer short answers.", memory=memory
+)
 
 # A new process, a new day, or another agent on the same MIND account:
 await agent.run("Which language do I build in?", memory=MindMemory())
@@ -64,17 +66,17 @@ print(engine.chat("What did we decide about the launch date?"))
 
 ```python
 MindMemory(
-    api_key=None,              # default: MIND_API_KEY
-    base_url=None,             # default: MIND_BASE_URL or https://m-i-n-d.ai
-    max_context_tokens=4000,   # budget for what MIND returns on each recall
-    query_mode=None,           # "mix", "hybrid", "global", "local" or "naive"; None = server default
-    include_context=False,     # also load who the user is, their rules and priorities (once)
+    api_key=None,  # default: MIND_API_KEY
+    base_url=None,  # default: MIND_BASE_URL or https://m-i-n-d.ai
+    max_context_tokens=4000,  # budget for what MIND returns on each recall
+    query_mode=None,  # "mix", "hybrid", "global", "local" or "naive"; None = server default
+    include_context=False,  # also load who the user is, their rules and priorities (once)
     context_sections=["user", "rules", "priorities"],
-    persist=True,              # False = read-only, nothing is saved
-    tags=["llamaindex"],       # tags on every saved entry
-    folder=None,               # MIND folder for saved entries (id, name or "Parent/Child")
+    persist=True,  # False = read-only, nothing is saved
+    tags=["llamaindex"],  # tags on every saved entry
+    folder=None,  # MIND folder for saved entries (id, name or "Parent/Child")
     title_prefix="LlamaIndex chat",
-    primary_memory=None,       # your own short-term llama_index Memory
+    primary_memory=None,  # your own short-term llama_index Memory
 )
 ```
 
